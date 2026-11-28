@@ -35,7 +35,6 @@ export async function tag(options: Options): Promise<void> {
 		oldVersion,
 		releaseType: difference(oldVersion, version) ?? '',
 		version,
-		updatedFiles: [],
 	}
 
 	const context = unwrapFatal(await buildContext(result, settings));

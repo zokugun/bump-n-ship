@@ -12,7 +12,7 @@ import { formatVersion } from '#/utils/formatVersion.js';
 
 const FILES = ['package.json', 'package-lock.json']
 
-export async function updateFiles(version: SemVer, updatedFiles: string[], { cwd }: FileSettings): AsyncDResult {
+export async function updateFiles(version: SemVer, updatedFiles: string[] | null, { cwd }: FileSettings): AsyncDResult {
 	const newVersion = formatVersion(version);
 
 	for(const file of FILES) {
@@ -30,7 +30,7 @@ export async function updateFiles(version: SemVer, updatedFiles: string[], { cwd
 	return OK;
 }
 
-async function updateManifestFile(file: string, path: string, newVersion: string, updatedFiles: string[]): AsyncDResult {
+async function updateManifestFile(file: string, path: string, newVersion: string, updatedFiles: string[] | null): AsyncDResult {
 	const data = await loadJSON(path);
 
 	if(data.fails) {
@@ -50,7 +50,7 @@ async function updateManifestFile(file: string, path: string, newVersion: string
 			return writeResult;
 		}
 
-		updatedFiles.push(file);
+		updatedFiles?.push(file);
 	}
 
 	return OK;

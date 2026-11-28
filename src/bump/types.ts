@@ -6,7 +6,6 @@ export type BumpResult = {
 	oldVersion: SemVer;
 	releaseType: IncrementType | '';
 	version: SemVer;
-	updatedFiles: string[];
 };
 
 export type FileSettings = {

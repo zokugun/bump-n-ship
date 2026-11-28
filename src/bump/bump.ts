@@ -43,7 +43,6 @@ export async function bump(settings: Settings): AsyncDResult<BumpResult> {
 			oldVersion: settings.currentVersion,
 			releaseType: '',
 			version: settings.nextVersion!,
-			updatedFiles: [],
 		};
 	}
 	else {

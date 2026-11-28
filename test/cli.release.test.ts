@@ -402,3 +402,48 @@ it('opt.patch.pr', async () => { // {{{
 	expect(result).toHaveStdout(`  ${c.gray('title ')} chore: release v1.0.2`);
 	expect(result.value!.stderr).to.eql('');
 }, 20_000); // }}}
+
+it('script.version.update', async () => { // {{{
+	const { remote, repository } = await createRepository(directory);
+
+	const read = await fse.readJSON(fse.join(repository, 'package.json'));
+	const packageJSON = read.value! as Record<string, unknown>;
+
+	packageJSON.scripts = {
+		version: `node -e 'require("node:fs").appendFileSync("CHANGELOG.md", "\\n## " + process.env.npm_new_version + "\\n")'`
+	};
+
+	await fse.outputFile(
+		fse.join(repository, 'CHANGELOG.md'),
+`Changelog
+=========
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog][keepachangelog], and this project adheres to [Semantic Versioning][semver].
+`
+	);
+
+	await fse.writeJSON(fse.join(repository, 'package.json'), packageJSON);
+
+	await git(repository, 'add', 'package.json');
+	await git(repository, 'add', 'CHANGELOG.md');
+	await git(repository, 'commit', '--message', 'add CHANGELOG.md');
+
+	const result = await cli(['release', '--minor'], {
+		cwd: repository,
+		timeout: 5_000,
+	});
+
+	expect(result).toSucceed();
+	expect(await git(repository, 'log', '-1', '--pretty=%s')).to.eql('1.1.0');
+	expect(await git(repository, 'tag', '--list')).to.contain('1.1.0');
+	expect(await git(remote, '--git-dir', remote, 'show-ref', '--tags', '1.1.0')).to.contain('refs/tags/1.1.0');
+	expect(await git(remote, '--git-dir', remote, 'rev-parse', 'refs/heads/main')).to.eql(await git(repository, 'rev-parse', 'HEAD'));
+
+	const changelog = await fse.readFile(fse.join(repository, 'CHANGELOG.md'), 'utf8');
+	expect(changelog.fails).toBe(false);
+	expect(changelog.value!).to.contain('## 1.1.0');
+
+	expect(await git(repository, 'show', 'HEAD:CHANGELOG.md')).to.contain('## 1.1.0');
+}, 20_000); // }}}

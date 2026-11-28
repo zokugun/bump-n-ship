@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog][keepachangelog], and this project adhe
 [Unreleased]
 ------------
 
+### Fixed
+
+- commit files modified by npm scripts `preversion` and `version`
+
 ### Added
 
 - add `publish.whenComplete.delay` setting (in seconds) to delay the action

@@ -56,7 +56,7 @@
 	"dependencies": {
 		"@zokugun/cli-utils": "0.4.6",
 		"@zokugun/fs-extra-plus": "0.8.1",
-		"@zokugun/git-toolkit": "0.2.4",
+		"@zokugun/git-toolkit": "0.3.0",
 		"@zokugun/is-it-type": "0.8.1",
 		"@zokugun/text-line-utils": "0.1.0",
 		"@zokugun/xtry": "0.12.2",
