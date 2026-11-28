@@ -69,7 +69,7 @@ export async function tag(options: Options): Promise<void> {
 		return await publishToTag(context, settings);
 	}, txOptions));
 
-	await openWhenComplete(context.completionUrl, settings.dryRun);
+	await openWhenComplete(context.completionUrl, settings.whenComplete?.delay, settings.dryRun);
 
 	logger.finishTimer();
 }

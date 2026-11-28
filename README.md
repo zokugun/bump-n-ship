@@ -121,7 +121,7 @@ npx bump-n-ship bump [options]
 | `--ci`                            | Disable interactive prompts; auto-detected in CI environments                                             |
 | `-c, --current-version <version>` | Override the current version                                                                              |
 | `-d, --dry-run`                   | Show what would happen without writing files                                                              |
-| `--ignore-scripts`                | Skip `preversion`, `version` npm scripts                                               |
+| `--ignore-scripts`                | Skip `preversion`, `version` npm scripts                                                                  |
 | `-i, --increment <level>`         | Specify bump type: `major`, `minor`, `patch`, `release`, `premajor`, `preminor`, `prepatch`, `prerelease` |
 | `--major`                         | increment the MAJOR version.                                                                              |
 | `--minor`                         | increment the MINOR version.                                                                              |
@@ -222,7 +222,8 @@ publish:
     title: 'chore: release {tag}'
     body: '{oldVersion} → {version}'
   whenComplete:
-    open: 'https://example.com/releases/{version}'
+    open: https://example.com/releases/{version}
+    delay: 5   # in seconds
 
 interactive:
    version: pause

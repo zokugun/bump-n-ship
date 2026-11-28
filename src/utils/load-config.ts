@@ -1,7 +1,7 @@
 import type { AsyncDResult, DResult, YResult } from '@zokugun/xtry';
 
 import fse from '@zokugun/fs-extra-plus/async';
-import { isBoolean, isNonBlankString, isRecord } from '@zokugun/is-it-type';
+import { isBoolean, isNonBlankString, isPositiveIntegerOrZero, isRecord } from '@zokugun/is-it-type';
 import { err, ok, stringifyError, xtrySync, yerr, yresAsync } from '@zokugun/xtry';
 import YAML from 'yaml';
 
@@ -38,6 +38,7 @@ export type Config = {
 		};
 		verify: boolean;
 		whenComplete?: {
+			delay?: number;
 			open?: string;
 		};
 	}
@@ -175,8 +176,14 @@ async function normalizeConfig(data: unknown, root: string, source: string): Asy
 		if(isRecord(whenComplete)) {
 			publish.whenComplete = {};
 
-			if(isNonBlankString<string>(whenComplete.open)) {
-				publish.whenComplete.open = whenComplete.open.trim();
+			const { delay, open } = whenComplete;
+
+			if(isPositiveIntegerOrZero<number>(delay)) {
+				publish.whenComplete.delay = delay;
+			}
+
+			if(isNonBlankString<string>(open)) {
+				publish.whenComplete.open = open.trim();
 			}
 		}
 	}

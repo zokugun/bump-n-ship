@@ -1,4 +1,4 @@
-import type { Options } from '../bump/types.js';
+import type { Options } from '#/bump/types.js';
 
 import { c, confirm, enquirer, logger, unwrapFatal } from '@zokugun/cli-utils';
 

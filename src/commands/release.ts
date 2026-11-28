@@ -79,7 +79,7 @@ export async function release(options: Options): Promise<void> {
 		}
 	}, txOptions));
 
-	await openWhenComplete(context.completionUrl, publishSettings.dryRun);
+	await openWhenComplete(context.completionUrl, publishSettings.whenComplete?.delay, publishSettings.dryRun);
 
 	logger.finishTimer();
 }

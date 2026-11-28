@@ -64,6 +64,7 @@ export type Settings = {
 		message: string;
 	};
 	whenComplete?: {
+		delay?: number;
 		open?: string;
 	};
 }
