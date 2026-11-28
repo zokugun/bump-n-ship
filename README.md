@@ -198,39 +198,7 @@ No options.
 Configuration
 -------------
 
-The package reads `.bumpnshiprc{.json,.yaml,.yml}` from the project root.
-
-**Example:**
-
-```yaml
-bump:
-  preRelease: 'beta.{index:1}'
-
-publish:
-  remote: origin
-  sign: false
-  dirty: false
-  all: false
-  verify: true
-  tag:
-    name: 'v{version}'
-    message: '{version}'
-  commit:
-    header: 'chore: release {version}'
-  pullRequest:
-    branch: 'release/{tag}'
-    title: 'chore: release {tag}'
-    body: '{oldVersion} → {version}'
-  whenComplete:
-    open: https://example.com/releases/{version}
-    delay: 5   # in seconds
-
-interactive:
-   version: pause
-   commit: pause
-   tag: confirm
-   push: confirm
-```
+See [Configuration](./docs/configuration.md) for supported config files, options, defaults, and examples.
 
 Template Variables
 ------------------
