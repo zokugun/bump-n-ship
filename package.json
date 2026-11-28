@@ -40,7 +40,7 @@
 		"lint:package": "fixpack || true",
 		"prepack": "npm run build",
 		"prepare": "husky; npm run lint:package",
-		"release": "bump-n-ship release --all --pause",
+		"release": "bump-n-ship release",
 		"test": "vitest run --reporter tree",
 		"test:coverage": "vitest run --reporter tree --coverage --coverage.reporter text",
 		"test:ui": "vitest --ui --coverage",
